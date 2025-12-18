@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.SplitPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.recipemanagementsystem.RecipeController"
+            prefHeight="600.0" prefWidth="1000.0"
+            stylesheets="@styles.css">
+    
+    <top>
+        <VBox spacing="15" styleClass="top-panel">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <Label text="🍳 Система управления рецептами" styleClass="title-label">
+                <font>
+                    <Font name="System Bold" size="26.0"/>
+                </font>
+            </Label>
+            
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Фильтр по категории:"/>
+                <ComboBox fx:id="categoryFilter" prefWidth="150.0" promptText="Все категории"/>
+                <Button text="Применить фильтр" onAction="#applyFilter" styleClass="btn-primary"/>
+                <Button text="Сбросить фильтр" onAction="#resetFilter" styleClass="btn-secondary"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Добавить рецепт" onAction="#showAddRecipeDialog" styleClass="btn-success"/>
+                <Button text="Редактировать" onAction="#editRecipe" styleClass="btn-warning"/>
+                <Button text="Удалить" onAction="#deleteRecipe" styleClass="btn-danger"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.65">
+            <items>
+                <TableView fx:id="recipeTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nameColumn" text="Название" prefWidth="150.0"/>
+                        <TableColumn fx:id="categoryColumn" text="Категория" prefWidth="100.0"/>
+                        <TableColumn fx:id="ingredientsColumn" text="Ингредиенты" prefWidth="200.0"/>
+                        <TableColumn fx:id="cookingTimeColumn" text="Время (мин)" prefWidth="100.0"/>
+                        <TableColumn fx:id="descriptionColumn" text="Описание" prefWidth="300.0"/>
+                    </columns>
+                </TableView>
+                
+                <VBox spacing="10" styleClass="image-panel">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="Изображение рецепта" styleClass="image-title"/>
+                    <StackPane prefWidth="260" prefHeight="260" styleClass="image-container">
+                        <ImageView fx:id="recipeImageView" fitWidth="240" fitHeight="240" preserveRatio="true"/>
+                    </StackPane>
+                    <Label fx:id="imageInfoLabel" text="Картинка не выбрана" wrapText="true" styleClass="image-info"/>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bottom-panel">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Готово к работе" style="-fx-text-fill: #666666;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
+
